@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "orelighting",
+  "version": "${version}",
+  "name": "Ore Lighting",
+  "description": "Toggle Ore Lighting with the X key. Shows ores through blocks.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.orelighting.OreLightingMod"]
+  },
+  "mixins": ["orelighting.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
