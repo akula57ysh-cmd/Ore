@@ -6,6 +6,8 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.block.Block;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.registry.Registries;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
@@ -31,10 +33,17 @@ public class OreLightingMod implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (toggleKey.wasPressed()) {
 				enabled = !enabled;
+				client.chunkCullingEnabled = !enabled;
 				if (client.worldRenderer != null) {
 					client.worldRenderer.reload();
 				}
 				if (client.player != null) {
+					if (enabled) {
+						client.player.addStatusEffect(new StatusEffectInstance(
+								StatusEffects.NIGHT_VISION, 1_000_000, 0, false, false, false));
+					} else {
+						client.player.removeStatusEffect(StatusEffects.NIGHT_VISION);
+					}
 					client.player.sendMessage(
 							Text.literal("Ore Lighting: " + (enabled ? "ON" : "OFF")), true);
 				}
