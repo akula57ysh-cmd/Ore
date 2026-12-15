@@ -3,7 +3,7 @@
   "id": "orelighting",
   "version": "${version}",
   "name": "Ore Lighting",
-  "description": "Toggle Ore Lighting with the X key. Shows ores through blocks.",
+  "description": "Ore Lighting",
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
